@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>월간임희승</title>
 <style>
-  :root{ --paper:#1F4E5A; --ink:#F3EBDA; --soft:#B9CCC8; --accent:#E9C77A; }
+  :root{ --paper:#0d211d; --ink:#FFF6E6; --soft:#BCD0C7; --accent:#EEBB5C; }
   *{box-sizing:border-box}
   html,body{height:100%}
   body{ margin:0; background:var(--paper); color:var(--ink);
@@ -13,12 +13,12 @@
     display:flex; align-items:center; justify-content:center;
     padding:32px 22px calc(32px + env(safe-area-inset-bottom,0px)); }
   .sky{ position:fixed; inset:0; pointer-events:none; z-index:0 }
-  .sky i{ position:absolute; width:2px; height:2px; border-radius:50%; background:#E9C77A;
-    box-shadow:0 0 4px rgba(233,199,122,.6); animation:tw 3.4s ease-in-out infinite }
-  @keyframes tw{0%,100%{opacity:.18}50%{opacity:.95}}
+  .sky i{ position:absolute; width:2px; height:2px; border-radius:50%; background:#fff;
+    animation:fall 11s linear infinite }
+  @keyframes fall{from{transform:translate3d(0,-12vh,0)}to{transform:translate3d(24px,112vh,0)}}@media(prefers-reduced-motion:reduce){.sky i{animation:none}}
   .box{ position:relative; z-index:1; width:100%; max-width:340px; text-align:center }
-  .kicker{ font-family:ui-monospace,monospace; font-size:10.5px; letter-spacing:.32em;
-    color:var(--accent); text-transform:uppercase; margin:0 0 14px }
+  .kicker{ font-size:14px; letter-spacing:0;font-weight:600;
+    color:var(--accent); margin:0 0 14px }
   h1{ font-family:"AppleMyungjo",serif; font-size:30px; font-weight:400; margin:0 0 8px; letter-spacing:.02em }
   .sub{ font-size:13px; color:var(--soft); margin:0 0 30px; line-height:1.7 }
   input{ width:100%; background:rgba(255,255,255,.05); border:1px solid rgba(233,231,242,.22);
@@ -26,18 +26,18 @@
     letter-spacing:.42em; text-indent:.42em; font-family:ui-monospace,monospace;
     -webkit-appearance:none; outline:none }
   input:focus{ border-color:var(--accent) }
-  button{ width:100%; margin-top:12px; background:#C8372D;
+  button{ width:100%; margin-top:12px; background:#B3263A;
     color:#FBF4E6; border:0; border-radius:999px; padding:15px; font-size:15px; font-weight:600;
     letter-spacing:.02em; cursor:pointer; -webkit-tap-highlight-color:transparent }
   button[disabled]{ opacity:.55 }
   .msg{ min-height:1.5em; margin-top:16px; font-size:13px; color:var(--soft); line-height:1.6 }
   .msg.bad{ color:#F0916A }
-  .hint{ margin-top:26px; font-size:11.5px; color:#8FAAA6; line-height:1.8 }
+  .hint{ margin-top:26px; font-size:11.5px; color:#9DB8AE; line-height:1.8 }
 </style></head>
 <body>
 <div class="sky" id="sky"></div>
 <div class="box">
-  <p class="kicker">Personal Monthly · Issue 04</p>
+  <p class="kicker">Vol.05 미리 크리스마스 특집</p>
   <h1>월간임희승</h1>
   <p class="sub">우리가 시작한 날, 네 자리.</p>
   <form id="f" autocomplete="off">
@@ -51,8 +51,7 @@
 (function(){
   var sky=document.getElementById('sky'), f=document.createDocumentFragment();
   for(var i=0;i<48;i++){ var e=document.createElement('i');
-    e.style.left=(Math.random()*100)+'%'; e.style.top=(Math.random()*100)+'%';
-    e.style.animationDelay=(Math.random()*6)+'s'; f.appendChild(e); }
+    e.style.left=(Math.random()*100)+'%'; e.style.top='0';var z=2+Math.random()*4;e.style.width=e.style.height=z+'px';e.style.opacity=.25+z/9;e.style.animationDuration=(26-z*3)+'s';e.style.animationDelay=(-Math.random()*26)+'s'; f.appendChild(e); }
   sky.appendChild(f);
 
   var pw=document.getElementById('pw'), go=document.getElementById('go'), m=document.getElementById('m');
