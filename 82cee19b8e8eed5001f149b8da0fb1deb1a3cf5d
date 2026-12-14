@@ -1,0 +1,14 @@
+mt5vny9kgyqx3g82go4mnm/index.html
+  h_1c1d9501168061 8,16-18,20-21,29,35,40,54
+---
+{
+  "schema_version": "zax-attestation/1.2.0",
+  "base_commit_sha": "82cee19b8e8eed5001f149b8da0fb1deb1a3cf5d",
+  "prompts": {},
+  "humans": {
+    "h_1c1d9501168061": {
+      "author": "jihobada@naver.com"
+    }
+  },
+  "attribution_source": "human_fallback"
+}
